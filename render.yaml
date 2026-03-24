@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: watch-ecommerce-api
+    env: node
+    rootDir: JR2/backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_NAME
+        value: Super Admin
+      - key: ADMIN_EMAIL
+        value: admin@chronoelite.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_SELLER_NAME
+        value: Luxury Seller
+      - key: DEMO_SELLER_EMAIL
+        value: seller@chronoelite.com
+      - key: DEMO_SELLER_PASSWORD
+        sync: false
+      - key: DEMO_CUSTOMER_NAME
+        value: Premium Customer
+      - key: DEMO_CUSTOMER_EMAIL
+        value: customer@chronoelite.com
+      - key: DEMO_CUSTOMER_PASSWORD
+        sync: false
+
+  - type: web
+    name: watch-ecommerce-web
+    env: static
+    rootDir: JR2/frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_API_ORIGIN
+        sync: false
+      - key: VITE_WHATSAPP_NUMBER
+        sync: false

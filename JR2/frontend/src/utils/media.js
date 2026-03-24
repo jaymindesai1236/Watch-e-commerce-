@@ -1,4 +1,8 @@
-const API_ORIGIN = "http://localhost:5000";
+const API_ORIGIN = (
+  import.meta.env.VITE_API_ORIGIN?.trim() ||
+  import.meta.env.VITE_API_URL?.replace(/\/api\/?$/, "")?.trim() ||
+  "http://localhost:5000"
+).replace(/\/$/, "");
 const LOCAL_ASSET_PREFIXES = ["/assets/", "/@fs/", "/src/"];
 
 export const resolveMediaUrl = (path) => {
